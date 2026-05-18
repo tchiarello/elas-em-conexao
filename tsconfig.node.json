@@ -25,21 +25,3 @@
   },
   "include": ["vite.config.ts"]
 }
-
-// "target": "ESNext",
-//     "useDefineForClassFields": true,
-//     "lib": ["DOM", "DOM.Iterable", "ESNext"],
-//     "allowJs": true,
-//     "skipLibCheck": true,
-//     "esModuleInterop": false,
-//     "allowSyntheticDefaultImports": true,
-//     "strict": true,
-//     "forceConsistentCasingInFileNames": true,
-//     "module": "nodeNext",
-//     "moduleResolution": "nodenext",
-//     "resolveJsonModule": true,
-//     "isolatedModules": true,
-//     "sourceMap": true,
-//     "noEmit": true,
-//     "jsx": "react-jsx",
-//     "baseUrl": "./src"
