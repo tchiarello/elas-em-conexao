@@ -1,5 +1,7 @@
 import { Edition } from '../types';
 import EditionCard from './EditionCard';
+import Button from './Button';
+import './PreviousEditionsSection.css';
 
 interface PreviousEditionsSectionProps {
   editions: Edition[];
@@ -9,11 +11,11 @@ export default function PreviousEditionsSection({
   editions,
 }: PreviousEditionsSectionProps) {
   return (
-    <section className="py-20 px-8 bg-white">
+    <section className="pt-16 pb-20 px-8 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-end mb-12">
+        <div className="flex justify-between items-start md:items-end gap-8 mb-12 md:flex-row flex-col">
           <div>
-            <h2 className="text-4xl font-serif font-medium text-blue-900 mb-2">
+            <h2 className="text-4xl font-serif font-medium text-blue-600 mb-2">
               Edições Anteriores
             </h2>
             <p className="text-gray-700 text-base">
@@ -21,17 +23,22 @@ export default function PreviousEditionsSection({
             </p>
           </div>
 
-          <a
-            href="/editions"
-            className="text-blue-900 font-bold text-sm uppercase tracking-wider hover:underline flex gap-1 items-center"
-          >
+          <Button className="text-sm" variant="text" href="/editions" icon="→">
             Ver arquivo completo
-            <span>→</span>
-          </a>
+          </Button>
         </div>
-        <div className="grid grid-cols-2 gap-12">
+
+        <div className="hidden lg:grid grid-cols-3 gap-12">
           {editions.map((edition) => (
-            <EditionCard key={edition.id} edition={edition} />
+            <EditionCard key={edition.number} edition={edition} />
+          ))}
+        </div>
+
+        <div className="lg:hidden flex gap-12 overflow-x-auto scroll-smooth custom-scrollbar">
+          {editions.map((edition) => (
+            <div key={edition.number} className="flex-shrink-0 w-80">
+              <EditionCard edition={edition} />
+            </div>
           ))}
         </div>
       </div>
