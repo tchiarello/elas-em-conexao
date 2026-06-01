@@ -1,4 +1,4 @@
-import {  NavLink  } from '../types';
+import { NavLink } from '../types';
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/', isActive: true },
@@ -6,14 +6,8 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Sobre Nós', href: '/about' },
 ];
 
-
 const currentYear = new Date().getFullYear();
 export const FOOTER_LINKS = {
-  sitemap: [
-    { label: 'Home', href: '/' },
-    { label: 'Edições Anteriores', href: '/editions' },
-    { label: 'Sobre Nós', href: '/about' },
-  ],
   contact: {
     email: 'berlim@grupomulheresdobrasil.org.br',
     location: 'Berlim, Alemanha',
@@ -21,9 +15,7 @@ export const FOOTER_LINKS = {
   },
   branding: {
     title: 'Elas em Conexão',
-    description:
-      'Conectando mulheres. Fortalecendo trajetórias.',
+    description: 'Conectando mulheres. Fortalecendo trajetórias.',
   },
-  copyright:
-    `© ${currentYear} Grupo Mulheres do Brasil - Núcleo Berlim. Todos os direitos reservados.`,
+  copyright: `© ${currentYear} Grupo Mulheres do Brasil - Núcleo Berlim. Todos os direitos reservados.`,
 };

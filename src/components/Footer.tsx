@@ -1,17 +1,17 @@
 import InstagramIcon from '@mui/icons-material/Instagram';
 import { FOOTER_LINKS } from '../constants';
+import logo from '../assets/logo-vertical-bg-transparent.svg';
+// import logo from '../assets/logo-bg-transparent.svg';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-50 pt-20 pb-8">
+    <footer className="bg-gray-50 pt-8 pb-8">
       <div className="max-w-6xl mx-auto px-8">
-        <div className="grid grid-cols-3 gap-16 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
           <div className="flex flex-col gap-6">
             <div>
-              <h3 className="text-2xl font-serif font-medium text-blue-900 mb-3">
-                {FOOTER_LINKS.branding.title}
-              </h3>
-              <p className="text-gray-700 text-sm leading-relaxed max-w-xs">
+              <img src={logo} alt="Logo" className="w-[150px] h-auto mb-4" />
+              <p className="text-gray-700 text-sm leading-relaxed max-w-[200px]">
                 {FOOTER_LINKS.branding.description}
               </p>
             </div>
@@ -20,40 +20,23 @@ export default function Footer() {
                 href="https://www.instagram.com/grupomulheresdobrasilberlim/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pink-600 hover:text-pink-700"
-              >
+                className="text-pink-600 hover:text-pink-700">
                 <InstagramIcon />
               </a>
             </div>
           </div>
+
           <div>
-            <h4 className="text-xs font-bold text-blue-900 uppercase tracking-wider mb-6">
-              MAPA DO SITE
-            </h4>
-            <nav className="flex flex-col gap-3">
-              {FOOTER_LINKS.sitemap.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-gray-900 text-sm hover:underline"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-          <div>
-            <h4 className="text-xs font-bold text-blue-900 uppercase tracking-wider mb-6">
+            <h4 className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-6">
               CONTATO
             </h4>
             <div className="flex flex-col gap-3 mb-8">
               <a
                 href={`mailto:${FOOTER_LINKS.contact.email}`}
-                className="text-gray-900 text-sm hover:text-pink-600"
-              >
+                className="text-gray-700 text-sm hover:text-pink-600">
                 {FOOTER_LINKS.contact.email}
               </a>
-              <p className="text-gray-900 text-sm">
+              <p className="text-gray-700 text-sm">
                 {FOOTER_LINKS.contact.location}
               </p>
             </div>
