@@ -1,50 +1,106 @@
-# React + TypeScript + Vite
+# Elas em Conexão
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern web application built with React, TypeScript, and Vite. This project manages and displays editions content using a headless CMS approach.
 
-Currently, two official plugins are available:
+## 📋 Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Elas em Conexão is a dynamic web platform that showcases different editions and their content. The application fetches data from Contentful (headless CMS) and presents it in a responsive, modern interface with rich text rendering capabilities.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+### Frontend
 
-- Configure the top-level `parserOptions` property like this:
+- **React 18** - UI library
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Lightning-fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Material-UI (MUI)** - Component library for polished UI
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+### Content Management
+
+- **Contentful** - Headless CMS for managing editions and content
+- **@contentful/rich-text-react-renderer** - Rich text rendering for Contentful content
+
+### Code Quality
+
+- **ESLint** - Code linting
+- **Prettier** - Code formatting
+- **PostCSS** - CSS transformation
+
+### CI/CD & Deployment
+
+- **GitHub Actions** - Continuous integration and deployment
+- **Environment Variables** - Secure credential management via GitHub Secrets
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+# Edit .env.local with your Contentful credentials
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+### Development
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+npm run dev
 ```
+
+The dev server will run at `http://localhost:5173`
+
+### Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint Code
+
+```bash
+npm run lint
+```
+
+## 📁 Project Structure
+
+```
+src/
+├── components/     # Reusable React components
+├── pages/          # Page-level components
+├── services/       # API and service integration
+├── hooks/          # Custom React hooks
+├── types/          # TypeScript type definitions
+├── utils/          # Utility functions
+├── constants/      # Application constants
+├── lib/            # Contentful client setup
+└── assets/         # Static assets
+```
+
+## 🔄 Deployment
+
+The project uses GitHub Actions for automated builds and deployments. Secrets are securely managed through GitHub repository settings:
+
+1. **CONTENTFUL_SPACE_ID** - Contentful space identifier
+2. **CONTENTFUL_ACCESS_TOKEN** - Contentful API access token
+3. **CONTENTFUL_PREVIEW_TOKEN** - Contentful preview API token
+
+Workflows run on push to `main` and `develop` branches, and on pull requests.
+
+## 📝 License
+
+This project is private.
