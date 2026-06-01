@@ -6,19 +6,10 @@ import {
 import { Edition, HeroContent } from '../types';
 import { EntryCollection, EntrySkeletonType } from 'contentful';
 
-// interface ContentfulResponse {
-//   items: any[];
-//   includes: {
-//     Asset: Asset[];
-//   };
-// }
-
 export const fetchAllEditions = async (): Promise<Edition[]> => {
   try {
     const response: EntryCollection<EntrySkeletonType, undefined, string> =
       await getContentfulEntries('magazine');
-
-    console.log(response);
 
     const assetMap = new Map();
     const assets = response?.includes?.Asset ?? [];

@@ -1,10 +1,12 @@
 export interface Edition {
   id: string;
-  number: number;
   title: string;
+  number: number;
   description: string;
   image: string;
-  slug: string;
+  year: number;
+  period: string;
+  url: string;
 }
 
 export interface NavLink {
@@ -21,4 +23,5 @@ export interface HeroContent {
   primaryButtonText: string;
   secondaryButtonText: string;
   coverImage: string;
+  url: string;
 }

@@ -1,4 +1,4 @@
-import { Entry, EntryCollection, EntrySkeletonType } from 'contentful';
+import { Entry, EntrySkeletonType } from 'contentful';
 import { Edition, HeroContent } from '../types';
 
 interface ContentfulAsset {
@@ -11,35 +11,24 @@ interface ContentfulAsset {
   };
 }
 
-interface ContentfulEntry {
-  sys: { id: string };
-  fields: {
-    id: number;
-    title: string;
-    description: { content: any[] };
-    coverImage: { sys: { id: string } };
-    content: { sys: { id: string } };
-  };
-}
+// export const extractTextFromRichText = (richText: any): string => {
+//   if (!richText || !richText.content) return '';
 
-export const extractTextFromRichText = (richText: any): string => {
-  if (!richText || !richText.content) return '';
+//   const extract = (nodes: any[]): string => {
+//     return nodes
+//       .map((node: any) => {
+//         if (node.nodeType === 'paragraph' && node.content) {
+//           return extract(node.content);
+//         }
+//         if (node.value) return node.value;
+//         return '';
+//       })
+//       .join(' ')
+//       .trim();
+//   };
 
-  const extract = (nodes: any[]): string => {
-    return nodes
-      .map((node: any) => {
-        if (node.nodeType === 'paragraph' && node.content) {
-          return extract(node.content);
-        }
-        if (node.value) return node.value;
-        return '';
-      })
-      .join(' ')
-      .trim();
-  };
-
-  return extract(richText.content);
-};
+//   return extract(richText.content);
+// };
 
 export const getAssetUrl = (asset: ContentfulAsset): string => {
   const url = asset.fields.file.url;
@@ -50,35 +39,43 @@ export const transformEntry = (
   entry: Entry<EntrySkeletonType, undefined, string>,
   assetMap: Map<string, ContentfulAsset>,
 ): Edition => {
-  const coverImageId = entry.fields.coverImage?.sys?.id;
+  const coverImage = entry.fields.coverImage;
+  const coverImageId =
+    typeof coverImage === 'object' && coverImage !== null && 'sys' in coverImage
+      ? (coverImage as ContentfulAsset).sys.id
+      : undefined;
   const coverAsset = coverImageId ? assetMap.get(coverImageId) : undefined;
   const coverImageUrl = coverAsset ? getAssetUrl(coverAsset) : '';
 
-  const description = extractTextFromRichText(entry.fields.description);
-
-  const title = entry.fields.title ?? '';
+  const contentEntry = entry.fields.content;
+  const contentUrl =
+    typeof contentEntry === 'object' &&
+    contentEntry !== null &&
+    'fields' in contentEntry
+      ? (contentEntry as ContentfulAsset).fields?.file?.url
+      : '';
 
   return {
     id: entry.sys.id,
-    number: entry.fields.id,
-    title,
-    description,
+    number: entry.fields.id as number,
+    title: entry.fields.title as string,
+    description: entry.fields.description as string,
     image: coverImageUrl,
-    slug: title
-      .toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/[^\w-]/g, ''),
+    period: entry.fields.period as string,
+    year: entry.fields.year as number,
+    url: contentUrl as string,
   };
 };
 
 export const transformToHeroContent = (edition: Edition): HeroContent => {
   return {
-    edition: `EDIÇÃO ESPECIAL`,
+    edition: `EDIÇÃO ${edition.period} ${edition.year}`.toUpperCase(),
     editionNumber: `Edição #${edition.number}`,
     title: edition.title,
     description: edition.description,
     primaryButtonText: 'Ler agora',
     secondaryButtonText: 'Baixar PDF',
     coverImage: edition.image,
+    url: edition.url,
   };
 };
