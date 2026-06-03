@@ -1,12 +1,11 @@
 import InstagramIcon from '@mui/icons-material/Instagram';
 import { FOOTER_LINKS } from '../constants';
 import logo from '../assets/logo-vertical-bg-transparent.svg';
-// import logo from '../assets/logo-bg-transparent.svg';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-50 pt-8 pb-8">
-      <div className="max-w-6xl mx-auto px-8">
+    <footer className="bg-gray-50 p-8">
+      <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
           <div className="flex flex-col gap-6">
             <div>

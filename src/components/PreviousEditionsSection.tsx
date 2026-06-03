@@ -5,10 +5,12 @@ import './PreviousEditionsSection.css';
 
 interface PreviousEditionsSectionProps {
   editions: Edition[];
+  onOpenEditionModal: (edition: Edition) => void;
 }
 
 export default function PreviousEditionsSection({
   editions,
+  onOpenEditionModal,
 }: PreviousEditionsSectionProps) {
   return (
     <section className="pt-16 pb-20 px-8 bg-white">
@@ -30,14 +32,21 @@ export default function PreviousEditionsSection({
 
         <div className="hidden lg:grid grid-cols-3 gap-12">
           {editions.map((edition) => (
-            <EditionCard key={edition.number} edition={edition} />
+            <EditionCard
+              key={edition.number}
+              edition={edition}
+              onOpenEditionModal={onOpenEditionModal}
+            />
           ))}
         </div>
 
         <div className="lg:hidden flex gap-12 overflow-x-auto scroll-smooth custom-scrollbar">
           {editions.map((edition) => (
             <div key={edition.number} className="flex-shrink-0 w-80">
-              <EditionCard edition={edition} />
+              <EditionCard
+                edition={edition}
+                onOpenEditionModal={onOpenEditionModal}
+              />
             </div>
           ))}
         </div>

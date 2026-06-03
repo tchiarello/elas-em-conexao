@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { HeroContent } from '../types';
+import { HeroContent, Edition } from '../types';
 import Button from './Button';
-import Modal from './Modal';
 
 interface HeroSectionProps {
   heroContent: HeroContent;
+  onOpenEditionModal: (edition: Edition | HeroContent) => void;
 }
 
-export default function HeroSection({ heroContent }: HeroSectionProps) {
-  const [open, setOpen] = useState(false);
-
+export default function HeroSection({
+  heroContent,
+  onOpenEditionModal,
+}: HeroSectionProps) {
   return (
     <section className="pt-[80px] pb-16 px-8">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
@@ -38,7 +38,9 @@ export default function HeroSection({ heroContent }: HeroSectionProps) {
           </div>
 
           <div className="flex gap-6 pt-2 flex-col lg:flex-row">
-            <Button variant="primary" onClick={() => setOpen(true)}>
+            <Button
+              variant="primary"
+              onClick={() => onOpenEditionModal(heroContent)}>
               {heroContent.primaryButtonText}
             </Button>
             <Button
@@ -65,19 +67,6 @@ export default function HeroSection({ heroContent }: HeroSectionProps) {
           </div>
         </div>
       </div>
-
-      <Modal
-        open={open}
-        onClose={() => setOpen(false)}
-        title={heroContent.title}>
-        <div className="p-6 w-full h-full">
-          <iframe
-            src={heroContent.url}
-            title={heroContent.title}
-            className="w-full h-full"
-          />
-        </div>
-      </Modal>
     </section>
   );
 }

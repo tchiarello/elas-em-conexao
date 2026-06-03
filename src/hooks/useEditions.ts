@@ -30,7 +30,9 @@ export const useEditions = (): UseEditionsReturn => {
         setLatestEdition(latest);
         setPreviousEditions(previous);
       } catch (err) {
-        setError(err instanceof Error ? err : new Error('Failed to load editions'));
+        setError(
+          err instanceof Error ? err : new Error('Failed to load editions'),
+        );
       } finally {
         setLoading(false);
       }
