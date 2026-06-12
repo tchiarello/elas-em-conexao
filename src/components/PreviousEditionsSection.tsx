@@ -1,6 +1,7 @@
+import { useNavigate } from 'react-router-dom';
 import { Edition } from '../types';
 import EditionCard from './EditionCard';
-import Button from './Button';
+import Button from './inputs/Button';
 import './PreviousEditionsSection.css';
 
 interface PreviousEditionsSectionProps {
@@ -12,6 +13,7 @@ export default function PreviousEditionsSection({
   editions,
   onOpenEditionModal,
 }: PreviousEditionsSectionProps) {
+  const navigate = useNavigate();
   return (
     <section className="pt-16 pb-20 px-8 bg-white">
       <div className="max-w-6xl mx-auto">
@@ -25,8 +27,12 @@ export default function PreviousEditionsSection({
             </p>
           </div>
 
-          <Button className="text-sm" variant="text" href="/editions" icon="→">
-            Ver arquivo completo
+          <Button
+            className="text-sm"
+            variant="text"
+            onClick={() => navigate('/previous-editions')}
+            icon="→">
+            Ver arquivo de edições
           </Button>
         </div>
 

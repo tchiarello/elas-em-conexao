@@ -2,7 +2,7 @@ import { NavLink } from '../types';
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/', isActive: true },
-  { label: 'Edições Anteriores', href: '/editions' },
+  { label: 'Edições Anteriores', href: '/previous-editions' },
   { label: 'Sobre Nós', href: '/about' },
 ];
 

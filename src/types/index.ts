@@ -20,6 +20,7 @@ export interface HeroContent {
   editionNumber: string;
   title: string;
   description: string;
+  year: number;
   primaryButtonText: string;
   secondaryButtonText: string;
   coverImage: string;

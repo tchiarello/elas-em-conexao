@@ -2,7 +2,7 @@ import { DialogActions } from '@mui/material';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import { ReactNode } from 'react';
-import Button from './Button';
+import Button from './inputs/Button';
 import { Close } from '@mui/icons-material';
 
 interface ModalProps {

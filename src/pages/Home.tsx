@@ -1,13 +1,16 @@
 import { useState } from 'react';
+
+import { useEditions } from '../hooks/useEditions';
+import { Edition, HeroContent } from '../types';
+
 import {
   Header,
   HeroSection,
   PreviousEditionsSection,
   Footer,
   Modal,
+  FlowerIcon,
 } from '../components';
-import { useEditions } from '../hooks/useEditions';
-import { Edition, HeroContent } from '../types';
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -41,6 +44,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+
       <main className="pt-20">
         {latestEdition && (
           <HeroSection
@@ -50,7 +54,7 @@ export default function Home() {
         )}
         <div className="flex justify-center items-center gap-4 py-4 opacity-40">
           <div className="w-24 h-px bg-gray-400" />
-          <span className="text-2xl">✿</span>
+          <FlowerIcon width={15} height={15} />
           <div className="w-24 h-px bg-gray-400" />
         </div>
 
