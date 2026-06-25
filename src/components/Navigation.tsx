@@ -18,6 +18,7 @@ export default function Navigation() {
           <Link
             key={link.href}
             to={link.href}
+            translate={link.translate}
             className={`text-base font-medium transition-colors ${
               isLinkActive(link.href)
                 ? 'text-pink-600 border-b-2 border-pink-600 pb-0.5'

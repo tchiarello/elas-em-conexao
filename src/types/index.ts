@@ -13,6 +13,7 @@ export interface NavLink {
   label: string;
   href: string;
   isActive?: boolean;
+  translate?: 'yes' | 'no';
 }
 
 export interface HeroContent {
