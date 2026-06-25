@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Select } from './index';
-import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material';
-import './YearFilter.css';
+import styles from './YearFilter.module.scss';
 
 interface YearFilterProps {
   availableYears: (number | 'all')[];
@@ -25,33 +24,25 @@ export default function YearFilter({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // const numericalYears = availableYears.filter(
-  //   (year) => year !== 'all',
-  // ) as number[];
-  const numericalYears = [
-    '2026',
-    '2025',
-    '2024',
-    '2023',
-    '2022',
-    '2021',
-    '2020',
-    '2019',
-    '2018',
-  ];
+  const numericalYears = availableYears.filter(
+    (year) => year !== 'all',
+  ) as number[];
+
   const allOption = availableYears.includes('all');
 
   if (isDesktop) {
     return (
       <div className="flex gap-2 items-center mb-[4px] justify-center">
-        <button className="pb-4">
-          <KeyboardArrowLeft fontSize="small" />
-        </button>
-
-        <div className="flex gap-4 overflow-x-auto pb-2 scroll-smooth custom-scrollbar max-w-[15rem]">
+        <div
+          aria-roledescription={
+            numericalYears.length > 3 ? 'carousel' : undefined
+          }
+          className={`flex gap-4 overflow-x-auto pb-2 scroll-smooth ${styles['custom-scrollbar']} max-w-[15rem]`}>
           {numericalYears.map((year) => (
             <button
               key={year}
+              role="group"
+              aria-roledescription="slide"
               onClick={() => onYearChange(year)}
               className={`px-4 py-2 font-medium transition-colors text-sm hover:bg-gray-100 flex-shrink-0 ${
                 selectedYear === year
@@ -64,12 +55,8 @@ export default function YearFilter({
           ))}
         </div>
 
-        <button className="pb-4">
-          <KeyboardArrowRight fontSize="small" />
-        </button>
-
         {allOption && (
-          <div className="pb-2">
+          <div className={`pb-2 ${numericalYears.length > 3 ? 'ml-3' : ''}`}>
             <button
               onClick={() => onYearChange('all')}
               className={`px-4 py-2 font-medium text-sm transition-colors hover:bg-gray-100 uppercase ${
