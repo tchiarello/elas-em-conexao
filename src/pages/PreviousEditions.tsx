@@ -12,7 +12,9 @@ import {
   PreviousEditionsGrid,
   HeartIcon,
   FlowerIcon,
+  Button,
 } from '../components';
+import CtaBanner from '../components/CtaBanner';
 
 export default function PreviousEditions() {
   const [selectedYear, setSelectedYear] = useState<number | 'all' | null>(
@@ -70,7 +72,7 @@ export default function PreviousEditions() {
       <Header />
 
       <main className="pt-[160px] pb-16 px-8">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto mb-16">
           <div className="mb-4 flex flex-col gap-4 items-center justify-center max-w-2xl m-auto">
             <span className="text-sm text-pink-600 font-bold uppercase">
               Nossas Vozes
@@ -125,6 +127,24 @@ export default function PreviousEditions() {
               )}
             </>
           )}
+        </div>
+
+        <div className="max-w-6xl mx-auto">
+          <CtaBanner alignment="center">
+            <h4 className="text-xl font-medium">Quer receber novidades?</h4>
+
+            <p>
+              Você pode se inscrever para receber atualizações bimestrais sobre
+              nossas edições.
+            </p>
+
+            <Button
+              className="mt-4 text-xs md:text-base"
+              variant="pink"
+              onClick={() => {}}>
+              Inscreva-se aqui
+            </Button>
+          </CtaBanner>
         </div>
       </main>
 

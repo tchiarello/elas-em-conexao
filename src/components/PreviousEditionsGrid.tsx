@@ -1,6 +1,11 @@
 import { Edition } from '../types';
 import LatestEditionCard from './LatestEditionCard';
 import EditionCard from './EditionCard';
+import CtaBanner from './CtaBanner';
+
+import Flowers from '../assets/flowers.png';
+import Tree from '../assets/tree.png';
+import Button from './inputs/Button';
 
 interface PreviousEditionsGridProps {
   editions: Edition[];
@@ -35,11 +40,33 @@ export default function PreviousEditionsGrid({
         </div>
 
         {remainingEditions.length > 0 && (
-          <div className="lg:col-span-1">
-            <EditionCard
-              edition={remainingEditions[0]}
-              onOpenEditionModal={onOpenEditionModal}
-              imageCover="contain"
+          <div className="relative lg:col-span-1">
+            <img
+              className="absolute top-0 right-0 w-32 md:w-40 rounded-tr-lg"
+              src={Flowers}
+              alt="Flowers"
+            />
+
+            <CtaBanner color="secondary">
+              <h4 className="text-xl font-medium">Quer contribuir conosco?</h4>
+
+              <p>
+                Venha fazer parte da nossa rede — compartilhe sua trajetória,
+                seus sentimentos e suas vivências.
+              </p>
+
+              <Button
+                className="mt-4 text-xs md:text-base"
+                variant="pink"
+                onClick={() => {}}>
+                Entre em contato
+              </Button>
+            </CtaBanner>
+
+            <img
+              className="absolute bottom-0 left-0 w-24 md:w-32 rounded-bl-lg"
+              src={Tree}
+              alt="Tree"
             />
           </div>
         )}
@@ -47,7 +74,7 @@ export default function PreviousEditionsGrid({
 
       {remainingEditions.length > 1 && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {remainingEditions.slice(1).map((edition) => (
+          {remainingEditions.map((edition) => (
             <div key={edition.id}>
               <EditionCard
                 edition={edition}
