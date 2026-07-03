@@ -11,10 +11,11 @@ export default function LatestEditionCard({
   edition,
   onOpenEditionModal,
 }: LatestEditionCardProps) {
-  const info = `Destaque - Última Edição`;
+  const info = 'Destaque - Última Edição';
+
   return (
     <div className="bg-gray-50 rounded-lg shadow-sm flex flex-col md:flex-row h-full hover:shadow-md transition-shadow">
-      <div className="md:w-1/2 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
+      <div className="md:w-1/2 flex-shrink-0 rounded-lg overflow-hidden pt-6 px-6 md:pt-0 md:px-0">
         <img
           src={edition.image}
           alt={edition.title}
@@ -22,12 +23,11 @@ export default function LatestEditionCard({
         />
       </div>
 
-      <div className="flex-1 flex flex-col gap-4 p-6">
+      <div className="flex-1 flex flex-col gap-4 pt-6">
         <Details
           info={info.toUpperCase()}
           title={edition.title}
           description={edition.description}
-          showDescription={true}
         />
 
         <Actions edition={edition} onOpenEditionModal={onOpenEditionModal} />
