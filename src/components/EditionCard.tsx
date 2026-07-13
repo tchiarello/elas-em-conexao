@@ -14,6 +14,7 @@ export default function EditionCard({
   edition,
   onOpenEditionModal,
   imageCover = 'cover',
+  showDescription = true,
 }: EditionCardProps) {
   return (
     <div
@@ -29,6 +30,7 @@ export default function EditionCard({
           info={`Edição #${edition.number}`}
           title={edition.title}
           description={edition.description}
+          showDescription={showDescription}
         />
       </div>
 

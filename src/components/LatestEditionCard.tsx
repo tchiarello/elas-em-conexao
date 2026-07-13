@@ -15,7 +15,7 @@ export default function LatestEditionCard({
 
   return (
     <div className="bg-gray-50 rounded-lg shadow-sm flex flex-col md:flex-row h-full hover:shadow-md transition-shadow">
-      <div className="md:w-1/2 flex-shrink-0 rounded-lg overflow-hidden pt-6 px-6 md:pt-0 md:px-0">
+      <div className="md:w-1/2 flex-shrink-0 rounded-lg pt-6 px-6 md:pt-0 md:px-0">
         <img
           src={edition.image}
           alt={edition.title}
@@ -23,7 +23,7 @@ export default function LatestEditionCard({
         />
       </div>
 
-      <div className="flex-1 flex flex-col gap-4 pt-6">
+      <div className="flex-1 flex flex-col gap-4 pt-6 justify-between">
         <Details
           info={info.toUpperCase()}
           title={edition.title}

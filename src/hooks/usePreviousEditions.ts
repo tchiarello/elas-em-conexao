@@ -36,7 +36,6 @@ export const usePreviousEditions = (
           getTotalEditionsForYear(year),
         ]);
 
-        // Get first page (8 editions)
         const firstPage = allEditions.slice(0, pageSize);
         setEditions(firstPage);
         setTotalCount(total);

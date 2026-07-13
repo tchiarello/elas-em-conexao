@@ -16,7 +16,7 @@ export default function CtaBanner({
 
   const aligmentStyles = {
     left: 'items-start',
-    center: 'items-center',
+    center: 'text-center items-center',
   };
 
   const colorStyles = {

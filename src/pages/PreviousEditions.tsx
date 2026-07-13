@@ -26,7 +26,7 @@ export default function PreviousEditions() {
 
   const { editions, hasMore, loading, loadMore } = usePreviousEditions(
     selectedYear,
-    8,
+    10,
   );
 
   useEffect(() => {
@@ -117,12 +117,9 @@ export default function PreviousEditions() {
 
               {hasMore && (
                 <div className="flex justify-center mt-12">
-                  <button
-                    onClick={loadMore}
-                    disabled={loading}
-                    className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-bold">
-                    {loading ? 'Carregando...' : 'Carregar mais edições'}
-                  </button>
+                  <Button variant="secondary" onClick={loadMore}>
+                    Carregar mais edições
+                  </Button>
                 </div>
               )}
             </>

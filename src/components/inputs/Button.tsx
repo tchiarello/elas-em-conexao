@@ -22,7 +22,7 @@ export default function Button({
   className = '',
 }: ButtonProps) {
   const baseStyles =
-    'font-bold transition-colors flex gap-2 items-center justify-center';
+    'font-bold transition-colors flex gap-2 items-center justify-center text-center';
 
   const variantStyles = {
     primary: 'bg-blue-900 text-white px-12 py-3 rounded-full hover:bg-blue-600',
@@ -44,7 +44,7 @@ export default function Button({
     return (
       <a
         href={href}
-        target="_blank"
+        target={href.includes('mailto:') ? undefined : '_blank'}
         rel="noreferrer"
         download={download}
         className={combinedClassName}>
