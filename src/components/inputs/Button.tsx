@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'text';
+  variant?: 'primary' | 'secondary' | 'text' | 'pink';
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
   icon?: ReactNode;
@@ -22,13 +22,14 @@ export default function Button({
   className = '',
 }: ButtonProps) {
   const baseStyles =
-    'font-bold transition-colors flex gap-2 items-center justify-center';
+    'font-bold transition-colors flex gap-2 items-center justify-center text-center';
 
   const variantStyles = {
     primary: 'bg-blue-900 text-white px-12 py-3 rounded-full hover:bg-blue-600',
     secondary:
       'border-2 border-pink-600 text-pink-600 px-12 py-3 rounded-full hover:bg-pink-50',
     text: 'text-blue-600 font-bold uppercase tracking-wider hover:underline',
+    pink: 'bg-pink-600 text-white px-12 py-3 rounded-full hover:bg-pink-700',
   };
 
   const sizeStyles = {
@@ -43,7 +44,7 @@ export default function Button({
     return (
       <a
         href={href}
-        target="_blank"
+        target={href.includes('mailto:') ? undefined : '_blank'}
         rel="noreferrer"
         download={download}
         className={combinedClassName}>

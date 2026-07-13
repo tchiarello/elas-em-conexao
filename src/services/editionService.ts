@@ -44,3 +44,33 @@ export const getPreviousEditions = async (
   const editions = await fetchAllEditions();
   return editions.slice(1, limit + 1);
 };
+
+export const getEditionsByYear = async (
+  year: number | 'all' | null,
+): Promise<Edition[]> => {
+  const editions = await fetchAllEditions();
+
+  if (year === 'all') {
+    return editions;
+  }
+
+  return editions.filter((edition) => edition.year === year);
+};
+
+export const getTotalEditionsForYear = async (
+  year: number | 'all' | null,
+): Promise<number> => {
+  const editions = await getEditionsByYear(year);
+  return editions.length;
+};
+
+export const getAvailableYears = async (): Promise<(number | 'all')[]> => {
+  const editions = await fetchAllEditions();
+
+  const years = Array.from(
+    new Set(editions.map((edition) => edition.year)),
+  ).sort((a, b) => b - a);
+
+  // Only return years that have editions (already guaranteed by using Set from existing editions)
+  return [...years, 'all'] as (number | 'all')[];
+};

@@ -13,6 +13,7 @@ export interface NavLink {
   label: string;
   href: string;
   isActive?: boolean;
+  translate?: 'yes' | 'no';
 }
 
 export interface HeroContent {
@@ -20,6 +21,7 @@ export interface HeroContent {
   editionNumber: string;
   title: string;
   description: string;
+  year: number;
   primaryButtonText: string;
   secondaryButtonText: string;
   coverImage: string;

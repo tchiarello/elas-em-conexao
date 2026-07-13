@@ -1,5 +1,6 @@
 import { HeroContent, Edition } from '../types';
-import Button from './Button';
+import Button from './inputs/Button';
+import HeartIcon from './icons/Heart';
 
 interface HeroSectionProps {
   heroContent: HeroContent;
@@ -23,7 +24,7 @@ export default function HeroSection({
             </span>
           </div>
 
-          <h2 className="text-5xl font-serif font-semibold text-blue-600">
+          <h2 className="text-4xl md:text-5xl font-serif font-semibold text-blue-600">
             {heroContent.title}
           </h2>
 
@@ -32,9 +33,9 @@ export default function HeroSection({
           </p>
 
           <div className="flex gap-2 items-center py-4">
-            <div className="flex-1 h-px bg-amber-900/40" />
-            <span className="text-2xl">♥</span>
-            <div className="flex-1 h-px bg-amber-900/40" />
+            <div className="flex-1 h-px bg-gray-400" />
+            <HeartIcon width={15} height={15} />
+            <div className="flex-1 h-px bg-gray-400" />
           </div>
 
           <div className="flex gap-6 pt-2 flex-col lg:flex-row">

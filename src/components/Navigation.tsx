@@ -1,24 +1,31 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../constants';
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isLinkActive = (href: string) => {
+    return location.pathname === href;
+  };
 
   return (
     <>
       {/* Desktop Navigation */}
       <div className="hidden md:flex gap-6 items-center">
         {NAV_LINKS.map((link) => (
-          <a
+          <Link
             key={link.href}
-            href={link.href}
+            to={link.href}
+            translate={link.translate}
             className={`text-base font-medium transition-colors ${
-              link.isActive
+              isLinkActive(link.href)
                 ? 'text-pink-600 border-b-2 border-pink-600 pb-0.5'
                 : 'text-gray-600 hover:text-blue-600'
             }`}>
             {link.label}
-          </a>
+          </Link>
         ))}
       </div>
 
@@ -49,17 +56,17 @@ export default function Navigation() {
         <div className="md:hidden absolute top-full left-0 right-0 pb-4 border-t border-gray-200 bg-white/95 backdrop-blur-sm">
           <div className="flex flex-col gap-4 pt-4 px-8">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 className={`text-base font-medium transition-colors ${
-                  link.isActive
+                  isLinkActive(link.href)
                     ? 'text-pink-600'
                     : 'text-gray-600 hover:text-blue-600'
                 }`}
                 onClick={() => setIsMenuOpen(false)}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

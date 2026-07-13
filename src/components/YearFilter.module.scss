@@ -1,0 +1,71 @@
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Firefox */
+.custom-scrollbar {
+  scrollbar-color: #9ca3af #f3f4f6;
+  scrollbar-width: thin;
+}
+
+// Fallback styles
+[aria-roledescription='carousel'] {
+  anchor-name: --carousel;
+  display: flex;
+  gap: 1rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  [aria-roledescription='slide'] {
+    scroll-snap-align: center;
+  }
+
+  &::scroll-button(*) {
+    position-anchor: --carousel;
+    aspect-ratio: 1;
+    // min-height: 1rem * 2;
+    position: absolute;
+    // width: 1rem * 2;
+    background-color: transparent;
+    border: none;
+    padding-bottom: 0.5rem;
+
+    &:disabled {
+      opacity: 0.8;
+
+      &:hover {
+        cursor: default;
+        outline: none;
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      cursor: pointer;
+    }
+  }
+
+  &::scroll-button(left) {
+    content: '<';
+    position-area: center left;
+  }
+
+  &::scroll-button(right) {
+    content: '>';
+    position-area: center right;
+  }
+}

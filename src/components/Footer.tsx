@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-gray-300 pt-6">
-          <p className="text-center text-gray-700 text-sm">
+          <p translate="no" className="text-center text-gray-700 text-sm">
             {FOOTER_LINKS.copyright}
           </p>
         </div>

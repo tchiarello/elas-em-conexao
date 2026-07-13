@@ -73,6 +73,7 @@ export const transformToHeroContent = (edition: Edition): HeroContent => {
     editionNumber: `Edição #${edition.number}`,
     title: edition.title,
     description: edition.description,
+    year: edition.year,
     primaryButtonText: 'Ler agora',
     secondaryButtonText: 'Baixar PDF',
     coverImage: edition.image,

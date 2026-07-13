@@ -1,9 +1,9 @@
 import { NavLink } from '../types';
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Home', href: '/', isActive: true },
-  { label: 'Edições Anteriores', href: '/editions' },
-  { label: 'Sobre Nós', href: '/about' },
+  { label: 'Home', href: '/', isActive: true, translate: 'no' },
+  { label: 'Edições Anteriores', href: '/previous-editions', translate: 'yes' },
+  { label: 'Sobre Nós', href: '/about', translate: 'yes' },
 ];
 
 const currentYear = new Date().getFullYear();

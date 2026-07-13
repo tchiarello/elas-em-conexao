@@ -1,47 +1,40 @@
 import { Edition } from '../types';
-import Button from './Button';
+import Actions from './edition/Actions';
+import Cover from './edition/Cover';
+import Details from './edition/Details';
 
 interface EditionCardProps {
   edition: Edition;
   onOpenEditionModal: (edition: Edition) => void;
+  imageCover?: 'contain' | 'cover';
+  showDescription?: boolean;
 }
 
 export default function EditionCard({
   edition,
   onOpenEditionModal,
+  imageCover = 'cover',
+  showDescription = true,
 }: EditionCardProps) {
   return (
-    <div className="bg-gray-50 rounded-lg shadow-sm p-6 flex flex-col gap-4 h-full hover:shadow-md transition-shadow">
-      <div className="rounded-lg overflow-hidden bg-gray-200">
-        <img
-          src={edition.image}
-          alt={edition.title}
-          className="w-full h-full object-cover"
+    <div
+      className={`bg-gray-50 rounded-lg gap-4 shadow-sm flex flex-col justify-between h-full hover:shadow-md transition-shadow`}>
+      <div className="flex flex-col gap-4">
+        <Cover
+          image={edition.image}
+          title={edition.title}
+          imageCover={imageCover}
+        />
+
+        <Details
+          info={`Edição #${edition.number}`}
+          title={edition.title}
+          description={edition.description}
+          showDescription={showDescription}
         />
       </div>
-      <div className="text-pink-600 text-xs font-bold tracking-wide">
-        Edição #{edition.number}
-      </div>
-      <h3 className="text-2xl font-serif font-medium text-blue-600">
-        {edition.title}
-      </h3>
-      <p className="text-gray-700 text-base flex-grow">{edition.description}</p>
-      <div className="border-t border-gray-200 pt-6 flex justify-between items-center">
-        <Button
-          variant="text"
-          size="sm"
-          onClick={() => onOpenEditionModal(edition)}>
-          LER
-        </Button>
-        <Button
-          variant="text"
-          size="sm"
-          href={edition.url}
-          download={edition.title.replace(/\s+/g, '_').toLowerCase() + '.pdf'}
-          icon="⬇">
-          BAIXAR
-        </Button>
-      </div>
+
+      <Actions edition={edition} onOpenEditionModal={onOpenEditionModal} />
     </div>
   );
 }
