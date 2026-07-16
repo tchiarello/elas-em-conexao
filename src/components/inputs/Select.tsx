@@ -84,7 +84,7 @@ export default function Select({
       <button
         ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="px-4 py-2 rounded border border-gray-300 bg-white text-blue-900 text-sm cursor-pointer flex justify-between items-center w-full min-w-[120px] transition-colors hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue-600">
+        className="px-4 py-2 rounded border border-gray-300 bg-white text-blue-700 text-sm cursor-pointer flex justify-between items-center w-full min-w-[120px] transition-colors hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue-600">
         <span>{displayValue}</span>
         <svg
           className={`w-3 h-3 ml-2 transition-transform ${
@@ -117,8 +117,8 @@ export default function Select({
                   onClick={() => handleOptionClick(option.value)}
                   className={`w-full px-4 py-2 flex items-center justify-start text-left text-sm transition-colors ${
                     value === option.value
-                      ? 'bg-gray-100 text-blue-900'
-                      : 'bg-white text-blue-900 hover:bg-gray-100'
+                      ? 'bg-gray-100 text-blue-700'
+                      : 'bg-white text-blue-700 hover:bg-gray-100'
                   }`}>
                   {value === option.value && (
                     <Check fontSize="small" color="inherit" className="mr-2" />

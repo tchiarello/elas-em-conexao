@@ -62,7 +62,7 @@ export default function HeroSection({
             <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-pink-100 opacity-30 rounded-full" />
             <img
               src={heroContent.coverImage}
-              alt="Magazine Cover"
+              alt="Magazine cover"
               className="relative rounded-lg shadow-2xl w-full max-w-sm"
             />
           </div>

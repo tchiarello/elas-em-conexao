@@ -46,7 +46,7 @@ export default function YearFilter({
               onClick={() => onYearChange(year)}
               className={`px-4 py-2 font-medium transition-colors text-sm hover:bg-gray-100 flex-shrink-0 ${
                 selectedYear === year
-                  ? 'border-b border-blue-900 text-blue-900'
+                  ? 'border-b border-blue-700 text-blue-700'
                   : 'text-gray-700'
               }`}
               aria-current={selectedYear === year ? 'page' : undefined}>
@@ -61,7 +61,7 @@ export default function YearFilter({
               onClick={() => onYearChange('all')}
               className={`px-4 py-2 font-medium text-sm transition-colors hover:bg-gray-100 uppercase ${
                 selectedYear === 'all'
-                  ? 'border-b border-blue-900 text-blue-900'
+                  ? 'border-b border-blue-700 text-blue-700'
                   : 'text-gray-700'
               }`}
               aria-current={selectedYear === 'all' ? 'page' : undefined}>

@@ -13,6 +13,9 @@ export { default as Modal } from './Modal';
 export { default as Cover } from './edition/Cover';
 export { default as Actions } from './edition/Actions';
 export { default as Details } from './edition/Details';
+export { default as CtaBanner } from './CtaBanner';
+export { default as SubscriptionBanner } from './SubscriptionBanner';
+export { default as TeamMemberCard } from './TeamMemberCard';
 
 // icons
 export { default as FlowerIcon } from './icons/Flower';

@@ -21,7 +21,7 @@ export default function CtaBanner({
 
   const colorStyles = {
     primary: 'bg-blue-600 text-white',
-    secondary: 'bg-rose-100 text-blue-900',
+    secondary: 'bg-rose-100 text-blue-700',
     neutral: 'bg-gray-300 text-gray-700',
   };
 

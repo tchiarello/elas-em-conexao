@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useEditions } from '../hooks/useEditions';
 import { Edition, HeroContent } from '../types';
+import styles from '../styles/General.module.scss';
 
 import {
   Header,
@@ -52,10 +53,8 @@ export default function Home() {
             onOpenEditionModal={handleOpenEditionModal}
           />
         )}
-        <div className="flex justify-center items-center gap-4 py-4 opacity-40">
-          <div className="w-24 h-px bg-gray-400" />
-          <FlowerIcon width={15} height={15} />
-          <div className="w-24 h-px bg-gray-400" />
+        <div className={`${styles['floral-divider']} text-slate-300 px-8`}>
+          <FlowerIcon width={15} height={15} color="#563D00" />
         </div>
 
         {previousEditions.length > 0 && (

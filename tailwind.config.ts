@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        'blue-900': '#0a4b78',
+        'blue-900': '#074375',
+        'blue-700': '#0a4b78',
         'blue-600': '#336699',
         'pink-600': '#b6145b',
         'amber-900': '#261900',
