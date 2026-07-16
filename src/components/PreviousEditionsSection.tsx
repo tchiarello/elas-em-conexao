@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Edition } from '../types';
 import EditionCard from './EditionCard';
 import Button from './inputs/Button';
-import './PreviousEditionsSection.css';
+import styles from '../styles/General.module.scss';
 
 interface PreviousEditionsSectionProps {
   editions: Edition[];
@@ -46,7 +46,8 @@ export default function PreviousEditionsSection({
           ))}
         </div>
 
-        <div className="lg:hidden flex gap-12 overflow-x-auto scroll-smooth custom-scrollbar">
+        <div
+          className={`lg:hidden flex gap-12 overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
           {editions.map((edition) => (
             <div key={edition.number} className="flex-shrink-0 w-80">
               <EditionCard

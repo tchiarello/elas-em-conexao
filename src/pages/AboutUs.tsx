@@ -90,7 +90,8 @@ export default function AboutUs() {
             ))}
           </div>
 
-          <div className="mt-12 md:hidden overflow-x-auto scroll-smooth custom-scrollbar">
+          <div
+            className={`mt-12 md:hidden overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
             <div className="flex flex-row gap-6 w-80">
               {teamMembers.map((member) => (
                 <TeamMemberCard key={member.id} member={member} />
