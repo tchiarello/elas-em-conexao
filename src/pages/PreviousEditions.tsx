@@ -13,8 +13,8 @@ import {
   HeartIcon,
   FlowerIcon,
   Button,
+  SubscriptionBanner,
 } from '../components';
-import CtaBanner from '../components/CtaBanner';
 
 export default function PreviousEditions() {
   const [selectedYear, setSelectedYear] = useState<number | 'all' | null>(
@@ -71,78 +71,60 @@ export default function PreviousEditions() {
     <div className="min-h-screen bg-white">
       <Header />
 
-      <main className="pt-[160px] pb-16 px-8">
-        <div className="max-w-6xl mx-auto mb-16">
-          <div className="mb-4 flex flex-col gap-4 items-center justify-center max-w-2xl m-auto">
-            <span className="text-sm text-pink-600 font-bold uppercase">
-              Nossas Vozes
-            </span>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-blue-600 mb-2">
-              Arquivo de Edições
-            </h1>
-            <p className="text-gray-600 text-center">
-              Revisite nossas histórias, vivências e palavras de acolhimento que
-              nasceram do desejo de aproximar quem está longe e fortalecer quem
-              segue. Uma jornada através do olhar das mulheres brasileiras no
-              exterior.
-            </p>
-          </div>
+      <main className="pt-[160px] pb-16 px-8 max-w-6xl mx-auto flex flex-col items-center gap-16">
+        <section className="mb-4 flex flex-col gap-4 items-center justify-center max-w-2xl m-auto">
+          <span className="text-sm text-pink-600 font-bold uppercase">
+            Nossas Vozes
+          </span>
+          <h1 className="text-4xl md:text-5xl font-serif font-bold text-blue-600 mb-2">
+            Arquivo de Edições
+          </h1>
+          <p className="text-gray-600 text-center">
+            Revisite nossas histórias, vivências e palavras de acolhimento que
+            nasceram do desejo de aproximar quem está longe e fortalecer quem
+            segue. Uma jornada através do olhar das mulheres brasileiras no
+            exterior.
+          </p>
 
-          <div className="flex justify-center items-center gap-4 py-4 opacity-40 mb-12">
+          <div className="flex justify-center items-center gap-4 py-4 opacity-40">
             <HeartIcon width={15} height={15} />
             <div className="w-24 h-px bg-gray-400" />
             <FlowerIcon width={15} height={15} />
             <div className="w-24 h-px bg-gray-400" />
             <HeartIcon width={15} height={15} />
           </div>
+        </section>
 
-          {loading && editions.length === 0 && availableYears.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-gray-600">Carregando edições...</p>
-            </div>
-          ) : (
-            <>
-              <div className="pb-[4px] border-b border-gray-200 mb-12">
-                <YearFilter
-                  availableYears={availableYears}
-                  selectedYear={selectedYear}
-                  onYearChange={setSelectedYear}
-                />
-              </div>
-
-              <PreviousEditionsGrid
-                editions={editions}
-                onOpenEditionModal={handleOpenEditionModal}
+        {loading && editions.length === 0 && availableYears.length === 0 ? (
+          <div className="text-center py-16">
+            <p className="text-gray-600">Carregando edições...</p>
+          </div>
+        ) : (
+          <section>
+            <div className="pb-[4px] border-b border-gray-200 mb-12">
+              <YearFilter
+                availableYears={availableYears}
+                selectedYear={selectedYear}
+                onYearChange={setSelectedYear}
               />
+            </div>
 
-              {hasMore && (
-                <div className="flex justify-center mt-12">
-                  <Button variant="secondary" onClick={loadMore}>
-                    Carregar mais edições
-                  </Button>
-                </div>
-              )}
-            </>
-          )}
-        </div>
+            <PreviousEditionsGrid
+              editions={editions}
+              onOpenEditionModal={handleOpenEditionModal}
+            />
 
-        <div className="max-w-6xl mx-auto">
-          <CtaBanner alignment="center">
-            <h4 className="text-xl font-medium">Quer receber novidades?</h4>
+            {hasMore && (
+              <div className="flex justify-center mt-12">
+                <Button variant="secondary" onClick={loadMore}>
+                  Carregar mais edições
+                </Button>
+              </div>
+            )}
+          </section>
+        )}
 
-            <p>
-              Você pode se inscrever para receber atualizações bimestrais sobre
-              nossas edições.
-            </p>
-
-            <Button
-              className="mt-4 text-xs md:text-base"
-              variant="pink"
-              onClick={() => {}}>
-              Inscreva-se aqui
-            </Button>
-          </CtaBanner>
-        </div>
+        <SubscriptionBanner />
       </main>
 
       <Footer />
