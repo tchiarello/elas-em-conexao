@@ -25,7 +25,7 @@ export default function Button({
     'font-bold transition-colors flex gap-2 items-center justify-center text-center';
 
   const variantStyles = {
-    primary: 'bg-blue-900 text-white px-12 py-3 rounded-full hover:bg-blue-600',
+    primary: 'bg-blue-700 text-white px-12 py-3 rounded-full hover:bg-blue-600',
     secondary:
       'border-2 border-pink-600 text-pink-600 px-12 py-3 rounded-full hover:bg-pink-50',
     text: 'text-blue-600 font-bold uppercase tracking-wider hover:underline',

@@ -1,5 +1,5 @@
 import { Entry, EntrySkeletonType } from 'contentful';
-import { Edition, HeroContent } from '../types';
+import { Edition, HeroContent, TeamMember } from '../types';
 
 interface ContentfulAsset {
   sys: { id: string };
@@ -78,5 +78,25 @@ export const transformToHeroContent = (edition: Edition): HeroContent => {
     secondaryButtonText: 'Baixar PDF',
     coverImage: edition.image,
     url: edition.url,
+  };
+};
+
+export const transformTeamMemberEntry = (
+  entry: Entry<EntrySkeletonType, undefined, string>,
+  assetMap: Map<string, ContentfulAsset>,
+): TeamMember => {
+  const imageField = entry.fields.image;
+  const imageId =
+    typeof imageField === 'object' && imageField !== null && 'sys' in imageField
+      ? (imageField as ContentfulAsset).sys.id
+      : undefined;
+  const imageAsset = imageId ? assetMap.get(imageId) : undefined;
+  const imageUrl = imageAsset ? getAssetUrl(imageAsset) : '';
+
+  return {
+    id: Number(entry.fields.id),
+    name: (entry.fields.name as string) ?? '',
+    role: (entry.fields.role as string) ?? '',
+    image: imageUrl,
   };
 };

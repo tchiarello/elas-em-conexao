@@ -1,3 +1,18 @@
+.floral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.floral-divider::before,
+.floral-divider::after {
+  content: '';
+  height: 1px;
+  flex-grow: 1;
+  background: linear-gradient(to right, transparent, #563d00, transparent);
+  max-width: 500px;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   height: 8px;
 }

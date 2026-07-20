@@ -27,3 +27,10 @@ export interface HeroContent {
   coverImage: string;
   url: string;
 }
+
+export interface TeamMember {
+  id: number;
+  name: string;
+  role: string;
+  image: string;
+}

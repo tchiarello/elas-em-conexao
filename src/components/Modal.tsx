@@ -24,7 +24,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
       classes={{ paper: 'h-full w-full' }}>
       <DialogTitle
         classes={{
-          root: 'text-2xl font-bold text-blue-900 p-4 border-b flex justify-between items-center',
+          root: 'text-2xl font-bold text-blue-700 p-4 border-b flex justify-between items-center',
         }}>
         {title}
         <Close onClick={onClose} className="cursor-pointer" />
