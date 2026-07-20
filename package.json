@@ -1,5 +1,6 @@
 {
   "name": "elas-em-conexao",
+  "type": "module",
   "private": true,
   "version": "0.0.0",
   "scripts": {
