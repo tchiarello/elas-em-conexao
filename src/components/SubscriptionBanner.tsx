@@ -3,7 +3,7 @@ import Button from './inputs/Button';
 
 export default function SubscriptionBanner() {
   return (
-    <div className="w-full max-w-6xl mx-auto">
+    <div className="w-full">
       <CtaBanner alignment="center">
         <h4 className="text-xl font-medium">Quer receber novidades?</h4>
 

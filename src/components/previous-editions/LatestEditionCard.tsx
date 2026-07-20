@@ -1,6 +1,6 @@
-import { Edition } from '../types';
-import Actions from './edition/Actions';
-import Details from './edition/Details';
+import { Edition } from '../../types';
+import Actions from '../edition/Actions';
+import Details from '../edition/Details';
 
 interface LatestEditionCardProps {
   edition: Edition;

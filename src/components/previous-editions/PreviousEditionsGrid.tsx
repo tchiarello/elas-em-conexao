@@ -1,11 +1,13 @@
-import { Edition } from '../types';
-import LatestEditionCard from './LatestEditionCard';
-import EditionCard from './EditionCard';
-import CtaBanner from './CtaBanner';
+import Flowers from '../../assets/flowers.png';
+import Tree from '../../assets/tree.png';
 
-import Flowers from '../assets/flowers.png';
-import Tree from '../assets/tree.png';
-import Button from './inputs/Button';
+import { email } from '../../constants';
+import { Edition } from '../../types';
+
+import LatestEditionCard from './LatestEditionCard';
+import EditionCard from '../edition/EditionCard';
+import CtaBanner from '../CtaBanner';
+import Button from '../inputs/Button';
 
 interface PreviousEditionsGridProps {
   editions: Edition[];
@@ -57,7 +59,7 @@ export default function PreviousEditionsGrid({
             <Button
               className="mt-4 text-xs md:text-base"
               variant="pink"
-              href="mailto:berlim@grupomulheresdobrasil.org.br">
+              href={email}>
               Entre em contato
             </Button>
           </CtaBanner>

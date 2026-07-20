@@ -8,6 +8,7 @@ interface ButtonProps {
   onClick?: () => void;
   href?: string;
   download?: string;
+  target?: boolean;
   className?: string;
 }
 
@@ -19,10 +20,11 @@ export default function Button({
   onClick,
   href,
   download,
+  target = false,
   className = '',
 }: ButtonProps) {
   const baseStyles =
-    'font-bold transition-colors flex gap-2 items-center justify-center text-center';
+    'font-bold transition-colors stretch inline-flex gap-2 items-center justify-center text-center';
 
   const variantStyles = {
     primary: 'bg-blue-700 text-white px-12 py-3 rounded-full hover:bg-blue-600',
@@ -44,20 +46,20 @@ export default function Button({
     return (
       <a
         href={href}
-        target={href.includes('mailto:') ? undefined : '_blank'}
+        target={!target ? undefined : '_blank'}
         rel="noreferrer"
         download={download}
         className={combinedClassName}>
-        {icon && <span>{icon}</span>}
-        {children}
+        {icon && icon}
+        <span>{children}</span>
       </a>
     );
   }
 
   return (
     <button onClick={onClick} className={combinedClassName}>
-      {icon && <span>{icon}</span>}
-      {children}
+      {icon && icon}
+      <span>{children}</span>
     </button>
   );
 }
