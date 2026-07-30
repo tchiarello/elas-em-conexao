@@ -82,7 +82,7 @@ export default function PreviousEditions() {
           exterior.
         </p>
 
-        <div className="flex justify-center items-center gap-4 py-4 opacity-40">
+        <div className="flex justify-center items-center gap-4 mt-8 opacity-40">
           <HeartIcon width={15} height={15} />
           <div className="w-24 h-px bg-gray-400" />
           <FlowerIcon width={15} height={15} />

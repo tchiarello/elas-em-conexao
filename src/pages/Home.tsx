@@ -2,14 +2,8 @@ import { useState } from 'react';
 
 import { useEditions } from '../hooks/useEditions';
 import { Edition, HeroContent } from '../types';
-import styles from '../styles/General.module.scss';
 
-import {
-  HeroSection,
-  PreviousEditionsSection,
-  Modal,
-  FlowerIcon,
-} from '../components';
+import { HeroSection, PreviousEditionsSection, Modal } from '../components';
 import PageLayout from '../layouts/PageLayout';
 
 export default function Home() {
@@ -44,16 +38,10 @@ export default function Home() {
   return (
     <PageLayout>
       {latestEdition && (
-        <>
-          <HeroSection
-            heroContent={latestEdition}
-            onOpenEditionModal={handleOpenEditionModal}
-          />
-
-          <div className={`${styles['floral-divider']} text-slate-300 px-8`}>
-            <FlowerIcon width={15} height={15} color="#563D00" />
-          </div>
-        </>
+        <HeroSection
+          heroContent={latestEdition}
+          onOpenEditionModal={handleOpenEditionModal}
+        />
       )}
 
       {previousEditions.length > 0 && (

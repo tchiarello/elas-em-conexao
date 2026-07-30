@@ -35,7 +35,7 @@ export default function Button({
   };
 
   const sizeStyles = {
-    sm: 'text-xs',
+    sm: 'text-sm',
     md: 'text-base',
     lg: 'text-lg',
   };
