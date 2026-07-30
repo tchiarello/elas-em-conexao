@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useEditions } from '../hooks/useEditions';
 import { Edition, HeroContent } from '../types';
 
-import { HeroSection, PreviousEditionsSection, Modal } from '../components';
+import { HomeHeroSection, PreviousEditionsSection, Modal } from '../components';
 import PageLayout from '../layouts/PageLayout';
 
 export default function Home() {
@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <PageLayout>
       {latestEdition && (
-        <HeroSection
+        <HomeHeroSection
           heroContent={latestEdition}
           onOpenEditionModal={handleOpenEditionModal}
         />

@@ -1,5 +1,5 @@
 export { default as Header } from './Header';
-export { default as HeroSection } from './home/HeroSection';
+export { default as HomeHeroSection } from './home/HomeHeroSection';
 export { default as EditionCard } from './edition/EditionCard';
 export { default as LatestEditionCard } from './previous-editions/LatestEditionCard';
 export { default as PreviousEditionsSection } from './previous-editions/PreviousEditionsSection';
@@ -16,6 +16,7 @@ export { default as Details } from './edition/Details';
 export { default as CtaBanner } from './CtaBanner';
 export { default as SubscriptionBanner } from './SubscriptionBanner';
 export { default as TeamMemberCard } from './about-us/TeamMemberCard';
+export { default as AboutUsHeroSection } from './about-us/AboutUsHeroSection';
 
 // icons
 export { default as FlowerIcon } from './icons/Flower';
