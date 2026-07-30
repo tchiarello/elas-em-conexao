@@ -1,7 +1,8 @@
-import { Edition } from '../types';
-import Actions from './edition/Actions';
-import Cover from './edition/Cover';
-import Details from './edition/Details';
+import { Edition } from '../../types';
+
+import Actions from '../edition/Actions';
+import Cover from '../edition/Cover';
+import Details from '../edition/Details';
 
 interface EditionCardProps {
   edition: Edition;

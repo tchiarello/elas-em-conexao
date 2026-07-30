@@ -53,7 +53,7 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 pb-4 border-t border-gray-200 bg-white/95 backdrop-blur-sm">
+        <div className="md:hidden absolute h-screen top-full left-0 right-0 pb-4 border-t border-gray-200 bg-white backdrop-blur-sm">
           <div className="flex flex-col gap-4 pt-4 px-8">
             {NAV_LINKS.map((link) => (
               <Link

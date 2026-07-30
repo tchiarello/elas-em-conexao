@@ -1,4 +1,4 @@
-import { TeamMember } from '../types';
+import { TeamMember } from '../../types';
 
 export default function TeamMemberCard({ member }: { member: TeamMember }) {
   return (

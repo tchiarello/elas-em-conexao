@@ -1,6 +1,8 @@
-import { HeroContent, Edition } from '../types';
-import Button from './inputs/Button';
-import HeartIcon from './icons/Heart';
+import { HeroContent, Edition } from '../../types';
+
+import Button from '../inputs/Button';
+import styles from '../../styles/General.module.scss';
+import FlowerIcon from '../icons/Flower';
 
 interface HeroSectionProps {
   heroContent: HeroContent;
@@ -12,14 +14,14 @@ export default function HeroSection({
   onOpenEditionModal,
 }: HeroSectionProps) {
   return (
-    <section className="pt-[80px] pb-16 px-8">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+    <section className="flex flex-col gap-20">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
         <div className="flex flex-col gap-6 order-2 md:order-1">
           <div className="flex gap-4 items-center">
             <span className="bg-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full tracking-wide">
               {heroContent.edition}
             </span>
-            <span className="text-pink-600 text-xs font-bold tracking-wide">
+            <span className="text-pink-600 text-xs font-bold tracking-wide min-w-fit">
               {heroContent.editionNumber}
             </span>
           </div>
@@ -28,15 +30,9 @@ export default function HeroSection({
             {heroContent.title}
           </h2>
 
-          <p className="text-lg text-gray-700 leading-relaxed">
+          <p className="text-gray-700 leading-relaxed">
             {heroContent.description}
           </p>
-
-          <div className="flex gap-2 items-center py-4">
-            <div className="flex-1 h-px bg-gray-400" />
-            <HeartIcon width={15} height={15} />
-            <div className="flex-1 h-px bg-gray-400" />
-          </div>
 
           <div className="flex gap-6 pt-2 flex-col lg:flex-row">
             <Button
@@ -67,6 +63,10 @@ export default function HeroSection({
             />
           </div>
         </div>
+      </div>
+
+      <div className={`${styles['floral-divider']} text-slate-300 px-8`}>
+        <FlowerIcon width={15} height={15} color="#563D00" />
       </div>
     </section>
   );

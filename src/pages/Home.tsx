@@ -2,16 +2,9 @@ import { useState } from 'react';
 
 import { useEditions } from '../hooks/useEditions';
 import { Edition, HeroContent } from '../types';
-import styles from '../styles/General.module.scss';
 
-import {
-  Header,
-  HeroSection,
-  PreviousEditionsSection,
-  Footer,
-  Modal,
-  FlowerIcon,
-} from '../components';
+import { HomeHeroSection, PreviousEditionsSection, Modal } from '../components';
+import PageLayout from '../layouts/PageLayout';
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -43,29 +36,20 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
+    <PageLayout>
+      {latestEdition && (
+        <HomeHeroSection
+          heroContent={latestEdition}
+          onOpenEditionModal={handleOpenEditionModal}
+        />
+      )}
 
-      <main className="pt-20">
-        {latestEdition && (
-          <HeroSection
-            heroContent={latestEdition}
-            onOpenEditionModal={handleOpenEditionModal}
-          />
-        )}
-        <div className={`${styles['floral-divider']} text-slate-300 px-8`}>
-          <FlowerIcon width={15} height={15} color="#563D00" />
-        </div>
-
-        {previousEditions.length > 0 && (
-          <PreviousEditionsSection
-            editions={previousEditions}
-            onOpenEditionModal={handleOpenEditionModal}
-          />
-        )}
-      </main>
-
-      <Footer />
+      {previousEditions.length > 0 && (
+        <PreviousEditionsSection
+          editions={previousEditions}
+          onOpenEditionModal={handleOpenEditionModal}
+        />
+      )}
 
       <Modal
         open={modalOpen}
@@ -81,6 +65,6 @@ export default function Home() {
           </div>
         )}
       </Modal>
-    </div>
+    </PageLayout>
   );
 }

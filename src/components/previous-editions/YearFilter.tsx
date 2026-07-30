@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Select } from './index';
-import styles from '../styles/YearFilter.module.scss';
+
+import { Select } from '../index';
+
+import styles from '../../styles/YearFilter.module.scss';
 
 interface YearFilterProps {
   availableYears: (number | 'all')[];

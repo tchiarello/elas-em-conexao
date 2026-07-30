@@ -1,6 +1,7 @@
 import InstagramIcon from '@mui/icons-material/Instagram';
 import { FOOTER_LINKS } from '../constants';
 import logo from '../assets/logo-vertical-bg-transparent.svg';
+import Button from './inputs/Button';
 
 export default function Footer() {
   return (
@@ -39,9 +40,13 @@ export default function Footer() {
                 {FOOTER_LINKS.contact.location}
               </p>
             </div>
-            <button className="bg-pink-600 text-white px-12 py-3 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-pink-700 transition-colors">
+            <Button
+              size="sm"
+              className="uppercase"
+              variant="pink"
+              href={`mailto:${FOOTER_LINKS.contact.email}`}>
               {FOOTER_LINKS.contact.contactButtonText}
-            </button>
+            </Button>
           </div>
         </div>
         <div className="border-t border-gray-300 pt-6">

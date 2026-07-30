@@ -6,10 +6,12 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Sobre Nós', href: '/about-us', translate: 'yes' },
 ];
 
+export const email = 'revistaelasemconexao@gmail.com';
+
 const currentYear = new Date().getFullYear();
 export const FOOTER_LINKS = {
   contact: {
-    email: 'berlim@grupomulheresdobrasil.org.br',
+    email,
     location: 'Berlim, Alemanha',
     contactButtonText: 'Fale Conosco',
   },
