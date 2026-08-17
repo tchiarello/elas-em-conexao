@@ -1,11 +1,15 @@
 {
   "name": "elas-em-conexao-monorepo",
   "private": true,
-  "packageManager": "pnpm@9.15.0",
+  "packageManager": "npm@10.9.3",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "pnpm -r --filter='./apps/*' run dev",
-    "dev:web": "pnpm --filter @elas-em-conexao/web dev",
-    "dev:api": "pnpm --filter @elas-em-conexao/api dev",
+    "dev": "npm run dev --workspaces",
+    "dev:web": "npm run dev --workspace=@elas-em-conexao/web",
+    "dev:api": "npm run dev --workspace=@elas-em-conexao/api",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test"
