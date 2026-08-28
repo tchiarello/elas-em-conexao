@@ -27,7 +27,8 @@ dist-ssr
 
 # Environment files (keep .env.example as template only)
 .env
-.env.*.local
+.env.*
+!.env.example
 
 # Test coverage
 coverage/
@@ -45,3 +46,7 @@ out/
 
 # TypeScript
 *.tsbuildinfo
+
+# Cloudflare local development
+.dev.vars
+.dev.vars.*

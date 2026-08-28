@@ -1,23 +1,27 @@
 import { Hono } from 'hono';
-import { healthCheckResponse, createApiError } from '@elas-em-conexao/shared';
+import type { Env } from './types';
+import { HTTPException } from 'hono/http-exception';
+import { healthCheckResponse } from '@elas-em-conexao/shared';
+import newsletter from './routes/newsletter';
 
-const app = new Hono();
-
-app.get('/', (c) => {
-  return c.json(healthCheckResponse('api'));
-});
-
-app.get('/health', (c) => {
-  return c.json(healthCheckResponse('api'));
-});
-
-app.get('/api/health', (c) => {
-  return c.json(healthCheckResponse('api'));
-});
-
-app.onError((err, c) => {
+const baseApp = new Hono<{ Bindings: Env }>().onError((err, c) => {
   console.error(err);
-  return c.json(createApiError('Internal Server Error', 500), 500);
+
+  if (err instanceof HTTPException) return err.getResponse();
+
+  return c.json({ error: 'Internal Server Error', status: 500 }, 500);
 });
+
+const app = baseApp
+  .get('/', (c) => {
+    return c.json(healthCheckResponse('api'));
+  })
+  .get('/health', (c) => {
+    return c.json(healthCheckResponse('api'));
+  })
+  .get('/api/health', (c) => {
+    return c.json(healthCheckResponse('api'));
+  })
+  .route('/newsletter', newsletter);
 
 export default app;
