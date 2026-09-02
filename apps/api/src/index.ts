@@ -5,7 +5,7 @@ import { healthCheckResponse } from '@elas-em-conexao/shared';
 import newsletter from './routes/newsletter';
 
 const baseApp = new Hono<{ Bindings: Env }>().onError((err, c) => {
-  console.error(err);
+  console.error('Route error:', err);
 
   if (err instanceof HTTPException) return err.getResponse();
 

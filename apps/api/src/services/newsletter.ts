@@ -3,8 +3,8 @@ import { createResend } from './resend';
 
 type SubscribeToNewsletterInput = {
   email: string;
-  firstName?: string;
-  lastName?: string;
+  firstName: string;
+  lastName: string;
 };
 
 export async function subscribeToNewsletter(
