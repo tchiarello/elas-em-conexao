@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@contentful/rich-text-react-renderer": "^16.2.1",
-    "@elas-em-conexao/shared": "workspace:*",
-    "@elas-em-conexao/api-client": "workspace:*",
+    "@elas-em-conexao/shared": "*",
+    "@elas-em-conexao/api-client": "*",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.0.1",

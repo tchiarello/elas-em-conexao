@@ -1,6 +1,6 @@
 # Elas em Conexão Monorepo
 
-This workspace now contains a pnpm monorepo with:
+This workspace contains an npm monorepo with:
 
 - a Vite + React frontend in apps/web
 - a Cloudflare Worker API in apps/api
@@ -12,19 +12,19 @@ This workspace now contains a pnpm monorepo with:
 ### Prerequisites
 
 - Node.js 18+
-- pnpm 9+
+- npm 10+
 
 ### Installation
 
 ```bash
-pnpm install
+npm install
 cp .env.example .env
 ```
 
 ### Development
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 This starts the web app and API together from the repository root.
@@ -32,11 +32,11 @@ This starts the web app and API together from the repository root.
 ### Individual commands
 
 ```bash
-pnpm dev:web
-pnpm dev:api
-pnpm build
-pnpm test
-pnpm lint
+npm run dev:web
+npm run dev:api
+npm run build
+npm run test
+npm run lint
 ```
 
 ## 🧱 Project structure
@@ -50,7 +50,7 @@ pnpm lint
 │   ├── shared/
 │   └── api-client/
 ├── package.json
-├── pnpm-workspace.yaml
+├── package-lock.json
 ├── turbo.json
 └── .env.example
 ```
@@ -58,7 +58,8 @@ pnpm lint
 ## ☁️ Production notes
 
 - The frontend reads VITE_API_BASE_URL from environment variables.
-- The API worker uses Cloudflare bindings and secrets in production and local env values in development.
+- The API worker reads CONTENTFUL_SPACE_ID, CONTENTFUL_ACCESS_TOKEN, and CONTENTFUL_PREVIEW_TOKEN from Cloudflare secrets in production. Set them with `wrangler secret put` from `apps/api`.
+- Local API development reads those same values from `apps/api/.env`.
 - Wrangler is configured for local development and deployment in apps/api.
 
 ## 📝 License
