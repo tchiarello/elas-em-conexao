@@ -48,12 +48,15 @@ export const transformEntry = (
   const coverImageUrl = coverAsset ? getAssetUrl(coverAsset) : '';
 
   const contentEntry = entry.fields.content;
-  const contentUrl =
+  const contentId =
     typeof contentEntry === 'object' &&
     contentEntry !== null &&
-    'fields' in contentEntry
-      ? (contentEntry as ContentfulAsset).fields?.file?.url
-      : '';
+    'sys' in contentEntry
+      ? (contentEntry as ContentfulAsset).sys.id
+      : undefined;
+
+  const contentAsset = contentId ? assetMap.get(contentId) : undefined;
+  const contentUrl = contentAsset ? getAssetUrl(contentAsset) : '';
 
   return {
     id: entry.sys.id,
