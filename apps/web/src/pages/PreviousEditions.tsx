@@ -11,6 +11,7 @@ import {
   HeartIcon,
   FlowerIcon,
   Button,
+  Loading,
   // SubscriptionBanner,
 } from '../components';
 import PageLayout from '../layouts/PageLayout';
@@ -92,9 +93,7 @@ export default function PreviousEditions() {
       </section>
 
       {loading && editions.length === 0 && availableYears.length === 0 ? (
-        <div className="text-center py-16">
-          <p className="text-gray-600">Carregando edições...</p>
-        </div>
+        <Loading size="lg" className="mt-12 mx-auto" />
       ) : (
         <section>
           <div className="pb-[4px] border-b border-gray-200 mb-12">
