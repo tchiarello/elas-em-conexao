@@ -9,12 +9,12 @@ import styles from '../../styles/General.module.scss';
 
 interface PreviousEditionsSectionProps {
   editions: Edition[];
-  onOpenEditionModal: (edition: Edition) => void;
+  // onOpenEditionModal: (edition: Edition) => void;
 }
 
 export default function PreviousEditionsSection({
   editions,
-  onOpenEditionModal,
+  // onOpenEditionModal,
 }: PreviousEditionsSectionProps) {
   const navigate = useNavigate();
   return (
@@ -40,11 +40,7 @@ export default function PreviousEditionsSection({
 
       <div className="hidden lg:grid grid-cols-3 gap-12">
         {editions.map((edition) => (
-          <EditionCard
-            key={edition.number}
-            edition={edition}
-            onOpenEditionModal={onOpenEditionModal}
-          />
+          <EditionCard key={edition.number} edition={edition} />
         ))}
       </div>
 
@@ -52,10 +48,7 @@ export default function PreviousEditionsSection({
         className={`lg:hidden flex gap-12 overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
         {editions.map((edition) => (
           <div key={edition.number} className="flex-shrink-0 w-80 pb-2">
-            <EditionCard
-              edition={edition}
-              onOpenEditionModal={onOpenEditionModal}
-            />
+            <EditionCard edition={edition} />
           </div>
         ))}
       </div>

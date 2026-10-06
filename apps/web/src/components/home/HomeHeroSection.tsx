@@ -1,4 +1,4 @@
-import { HeroContent, Edition } from '../../types';
+import { HeroContent } from '../../types';
 
 import Button from '../inputs/Button';
 import styles from '../../styles/General.module.scss';
@@ -6,12 +6,12 @@ import FlowerIcon from '../icons/Flower';
 
 interface HeroSectionProps {
   heroContent: HeroContent;
-  onOpenEditionModal: (edition: Edition | HeroContent) => void;
+  // onOpenEditionModal: (edition: Edition | HeroContent) => void;
 }
 
 export default function HeroSection({
   heroContent,
-  onOpenEditionModal,
+  // onOpenEditionModal,
 }: HeroSectionProps) {
   return (
     <section className="flex flex-col gap-20">
@@ -35,7 +35,10 @@ export default function HeroSection({
           </p>
 
           <div className="flex gap-6 pt-2 flex-col lg:flex-row">
-            <Button
+            <Button variant="secondary" href={heroContent.url} target>
+              Ver edição
+            </Button>
+            {/* <Button
               variant="primary"
               onClick={() => onOpenEditionModal(heroContent)}>
               {heroContent.primaryButtonText}
@@ -48,7 +51,7 @@ export default function HeroSection({
                 heroContent.title.replace(/\s+/g, '_').toLowerCase() + '.pdf'
               }>
               {heroContent.secondaryButtonText}
-            </Button>
+            </Button> */}
           </div>
         </div>
 

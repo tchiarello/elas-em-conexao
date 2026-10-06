@@ -7,6 +7,7 @@ import AboutUs from './pages/AboutUs';
 import './index.css';
 
 function App() {
+  // TODO: remove after api is implemented correctly
   const [apiStatus, setApiStatus] = useState<string>('checking...');
 
   useEffect(() => {
