@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "ignoreDeprecations": "5.0",
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
@@ -11,7 +10,6 @@
     "strict": true,
     "skipLibCheck": true,
     "composite": true,
-    "baseUrl": ".",
     "types": ["vite/client"]
   },
   "include": ["src/**/*.ts"]
