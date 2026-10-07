@@ -18,7 +18,7 @@ export default function PreviousEditionsSection({
 }: PreviousEditionsSectionProps) {
   const navigate = useNavigate();
   return (
-    <section className="max-w-full">
+    <section className="w-full min-w-0">
       <div className="flex justify-between items-start md:items-end gap-8 mb-12 md:flex-row flex-col">
         <div>
           <h2 className="text-4xl font-serif font-medium text-blue-600 mb-2">
@@ -38,14 +38,14 @@ export default function PreviousEditionsSection({
         </Button>
       </div>
 
-      <div className="hidden lg:grid grid-cols-3 gap-12">
+      {/* <div className="hidden xl:grid grid-cols-3 gap-12">
         {editions.map((edition) => (
           <EditionCard key={edition.number} edition={edition} />
         ))}
-      </div>
+      </div> */}
 
       <div
-        className={`lg:hidden flex gap-12 overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
+        className={`flex gap-12 overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
         {editions.map((edition) => (
           <div key={edition.number} className="flex-shrink-0 w-80 pb-2">
             <EditionCard edition={edition} />
