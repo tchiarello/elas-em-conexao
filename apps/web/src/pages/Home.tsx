@@ -38,7 +38,7 @@ export default function Home() {
 
   return (
     <PageLayout>
-      {!latestEdition && !previousEditions.length && <Loading />}
+      {!latestEdition && !previousEditions.length && <Loading size="lg" />}
 
       {latestEdition && <HomeHeroSection heroContent={latestEdition} />}
 
