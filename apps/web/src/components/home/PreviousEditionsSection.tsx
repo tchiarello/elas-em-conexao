@@ -45,7 +45,7 @@ export default function PreviousEditionsSection({
       </div> */}
 
       <div
-        className={`flex gap-12 overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
+        className={`flex justify-between gap-12 overflow-x-auto scroll-smooth ${styles['custom-scrollbar']}`}>
         {editions.map((edition) => (
           <div key={edition.number} className="flex-shrink-0 w-80 pb-2">
             <EditionCard edition={edition} />
