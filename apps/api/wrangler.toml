@@ -2,5 +2,9 @@ name = "elas-em-conexao-api"
 main = "src/index.ts"
 compatibility_date = "2024-10-01"
 
+[observability.logs]
+enabled = false
+invocation_logs = true
+
 [vars]
 API_ENV = "development"
