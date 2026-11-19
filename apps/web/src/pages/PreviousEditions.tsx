@@ -2,16 +2,17 @@ import { useState, useEffect } from 'react';
 
 import { usePreviousEditions } from '../hooks/usePreviousEditions';
 import { getAvailableYears } from '../services/editionService';
-import { Edition, HeroContent } from '../types';
+// import { Edition } from '../types';
 
 import {
-  Modal,
+  // Modal,
   YearFilter,
   PreviousEditionsGrid,
   HeartIcon,
   FlowerIcon,
   Button,
-  SubscriptionBanner,
+  Loading,
+  // SubscriptionBanner,
 } from '../components';
 import PageLayout from '../layouts/PageLayout';
 
@@ -20,8 +21,8 @@ export default function PreviousEditions() {
     'all',
   );
   const [availableYears, setAvailableYears] = useState<(number | 'all')[]>([]);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedEdition, setSelectedEdition] = useState<Edition | null>(null);
+  // const [modalOpen, setModalOpen] = useState(false);
+  // const [selectedEdition, setSelectedEdition] = useState<Edition | null>(null);
 
   const { editions, hasMore, loading, loadMore } = usePreviousEditions(
     selectedYear,
@@ -42,29 +43,29 @@ export default function PreviousEditions() {
     loadYears();
   }, []);
 
-  const handleOpenEditionModal = (edition: Edition | HeroContent) => {
-    if ('number' in edition && typeof edition.number === 'number') {
-      const editionObj: Edition = {
-        id: String(edition.number),
-        title: edition.title,
-        number: edition.number,
-        description: edition.description,
-        image: edition.image,
-        year: edition.year,
-        period: edition.period,
-        url: edition.url,
-      };
-      setSelectedEdition(editionObj);
-    } else {
-      setSelectedEdition(edition as Edition);
-    }
-    setModalOpen(true);
-  };
+  // const handleOpenEditionModal = (edition: Edition | HeroContent) => {
+  //   if ('number' in edition && typeof edition.number === 'number') {
+  //     const editionObj: Edition = {
+  //       id: String(edition.number),
+  //       title: edition.title,
+  //       number: edition.number,
+  //       description: edition.description,
+  //       image: edition.image,
+  //       year: edition.year,
+  //       period: edition.period,
+  //       url: edition.url,
+  //     };
+  //     setSelectedEdition(editionObj);
+  //   } else {
+  //     setSelectedEdition(edition as Edition);
+  //   }
+  //   setModalOpen(true);
+  // };
 
-  const handleCloseModal = () => {
-    setModalOpen(false);
-    setSelectedEdition(null);
-  };
+  // const handleCloseModal = () => {
+  //   setModalOpen(false);
+  //   setSelectedEdition(null);
+  // };
 
   return (
     <PageLayout>
@@ -92,9 +93,7 @@ export default function PreviousEditions() {
       </section>
 
       {loading && editions.length === 0 && availableYears.length === 0 ? (
-        <div className="text-center py-16">
-          <p className="text-gray-600">Carregando edições...</p>
-        </div>
+        <Loading size="lg" className="mt-12 mx-auto" />
       ) : (
         <section>
           <div className="pb-[4px] border-b border-gray-200 mb-12">
@@ -105,10 +104,7 @@ export default function PreviousEditions() {
             />
           </div>
 
-          <PreviousEditionsGrid
-            editions={editions}
-            onOpenEditionModal={handleOpenEditionModal}
-          />
+          <PreviousEditionsGrid editions={editions} />
 
           {hasMore && (
             <div className="flex justify-center mt-12">
@@ -120,9 +116,9 @@ export default function PreviousEditions() {
         </section>
       )}
 
-      <SubscriptionBanner />
+      {/* <SubscriptionBanner /> */}
 
-      <Modal
+      {/* <Modal
         open={modalOpen}
         onClose={handleCloseModal}
         title={selectedEdition?.title || ''}>
@@ -135,7 +131,7 @@ export default function PreviousEditions() {
             />
           </div>
         )}
-      </Modal>
+      </Modal> */}
     </PageLayout>
   );
 }

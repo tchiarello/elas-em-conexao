@@ -6,14 +6,14 @@ import Details from '../edition/Details';
 
 interface EditionCardProps {
   edition: Edition;
-  onOpenEditionModal: (edition: Edition) => void;
+  // onOpenEditionModal: (edition: Edition) => void;
   imageCover?: 'contain' | 'cover';
   showDescription?: boolean;
 }
 
 export default function EditionCard({
   edition,
-  onOpenEditionModal,
+  // onOpenEditionModal,
   imageCover = 'cover',
   showDescription = true,
 }: EditionCardProps) {
@@ -35,7 +35,7 @@ export default function EditionCard({
         />
       </div>
 
-      <Actions edition={edition} onOpenEditionModal={onOpenEditionModal} />
+      <Actions edition={edition} />
     </div>
   );
 }

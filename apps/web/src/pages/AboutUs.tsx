@@ -5,7 +5,7 @@ import { TeamMember } from '../types';
 
 import PageLayout from '../layouts/PageLayout';
 import {
-  SubscriptionBanner,
+  // SubscriptionBanner,
   TeamMemberCard,
   AboutUsHeroSection,
 } from '../components';
@@ -57,7 +57,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      <SubscriptionBanner />
+      {/* <SubscriptionBanner /> */}
     </PageLayout>
   );
 }

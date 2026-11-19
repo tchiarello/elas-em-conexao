@@ -7,12 +7,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspaces",
+    "dev": "turbo run dev --filter=./apps/*",
     "dev:web": "npm run dev --workspace=@elas-em-conexao/web",
     "dev:api": "npm run dev --workspace=@elas-em-conexao/api",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "test": "turbo run test"
+    "build": "turbo run build --filter=./apps/*",
+    "lint": "turbo run lint --filter=./apps/*",
+    "test": "turbo run test --filter=./apps/*"
   },
   "devDependencies": {
     "eslint": "^9.13.0",

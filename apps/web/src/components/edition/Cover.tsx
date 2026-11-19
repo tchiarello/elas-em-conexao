@@ -13,7 +13,7 @@ export default function Cover({
       <img
         src={image}
         alt={title}
-        className={`w-full h-full ${imageCover === 'cover' ? 'object-cover' : 'object-contain'}`}
+        className={`w-full h-full ${imageCover === 'cover' ? 'object-cover' : 'object-contain'} rounded-lg`}
       />
     </div>
   );

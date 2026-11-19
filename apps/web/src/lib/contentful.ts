@@ -1,29 +1,22 @@
-import { createClient } from 'contentful';
+import type { EntryCollection, EntrySkeletonType } from 'contentful';
 
-const contentfulClient = createClient({
-  space: import.meta.env.VITE_CONTENTFUL_SPACE_ID,
-  accessToken: import.meta.env.VITE_CONTENTFUL_ACCESS_TOKEN,
-});
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8787';
 
-export const getContentfulEntries = async (contentType: string) => {
-  try {
-    return await contentfulClient.getEntries({
-      content_type: contentType,
-    });
-  } catch (error) {
-    console.error(
-      `Error fetching entry with contentType ${contentType}:`,
-      error,
-    );
-    throw error;
+export const getContentfulEntries = async (
+  contentType: string,
+): Promise<EntryCollection<EntrySkeletonType, undefined, string>> => {
+  const url = new URL('/api/contentful/entries', apiBaseUrl);
+  url.searchParams.set('content_type', contentType);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Unable to fetch Contentful entries: ${response.status}`);
   }
-};
 
-export const getContentfulSingleEntry = async (id: string) => {
-  try {
-    return await contentfulClient.getEntry(id);
-  } catch (error) {
-    console.error(`Error fetching entry with id ${id}:`, error);
-    throw error;
-  }
+  return (await response.json()) as EntryCollection<
+    EntrySkeletonType,
+    undefined,
+    string
+  >;
 };

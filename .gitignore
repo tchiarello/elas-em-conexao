@@ -28,6 +28,7 @@ dist-ssr
 # Environment files (keep .env.example as template only)
 .env
 .env.*.local
+.dev.vars
 
 # Test coverage
 coverage/

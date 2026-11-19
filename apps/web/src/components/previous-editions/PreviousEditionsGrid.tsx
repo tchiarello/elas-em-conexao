@@ -11,12 +11,12 @@ import Button from '../inputs/Button';
 
 interface PreviousEditionsGridProps {
   editions: Edition[];
-  onOpenEditionModal: (edition: Edition) => void;
+  // onOpenEditionModal: (edition: Edition) => void;
 }
 
 export default function PreviousEditionsGrid({
   editions,
-  onOpenEditionModal,
+  // onOpenEditionModal,
 }: PreviousEditionsGridProps) {
   if (editions.length === 0) {
     return (
@@ -35,10 +35,7 @@ export default function PreviousEditionsGrid({
     <div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <div className="lg:col-span-2 order-2 lg:order-1">
-          <LatestEditionCard
-            edition={latestEdition}
-            onOpenEditionModal={onOpenEditionModal}
-          />
+          <LatestEditionCard edition={latestEdition} />
         </div>
 
         <div className="relative lg:col-span-1 order-1 lg:order-2">
@@ -59,7 +56,7 @@ export default function PreviousEditionsGrid({
             <Button
               className="mt-4 text-xs md:text-base"
               variant="pink"
-              href={email}>
+              href={`mailto:${email}`}>
               Entre em contato
             </Button>
           </CtaBanner>
@@ -78,7 +75,6 @@ export default function PreviousEditionsGrid({
             <div key={edition.id}>
               <EditionCard
                 edition={edition}
-                onOpenEditionModal={onOpenEditionModal}
                 imageCover="contain"
                 showDescription={true}
               />

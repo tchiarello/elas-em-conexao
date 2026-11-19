@@ -14,14 +14,14 @@ export default function AboutUsHeroSection() {
           </p>
 
           <h1 className="font-medium font-serif text-4xl leading-tight text-blue-600 md:text-5xl">
-            Conectando Mulheres Brasileiras na Alemanha
+            Conectando Mulheres Brasileiras em Berlim
           </h1>
 
           <p className="text-gray-700 leading-relaxed">
-            O Elas em Conexão é mais do que uma revista; é um abraço em forma de
-            palavras para a comunidade de mulheres brasileiras que chamam a
-            Alemanha de lar. Nossa missão é criar um espaço de acolhimento,
-            troca e crescimento mútuo.
+            <strong>Elas em Conexão</strong> é mais do que uma revista; é um
+            abraço em forma de palavras para a comunidade de mulheres
+            brasileiras que chamam Berlim de lar. Nossa missão é criar um espaço
+            de acolhimento, troca e crescimento mútuo.
           </p>
 
           <div className="text-blue-900 flex items-center gap-3 text-xs font-bold uppercase">

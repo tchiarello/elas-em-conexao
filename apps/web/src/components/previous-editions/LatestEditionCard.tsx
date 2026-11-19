@@ -4,12 +4,12 @@ import Details from '../edition/Details';
 
 interface LatestEditionCardProps {
   edition: Edition;
-  onOpenEditionModal: (edition: Edition) => void;
+  // onOpenEditionModal: (edition: Edition) => void;
 }
 
 export default function LatestEditionCard({
   edition,
-  onOpenEditionModal,
+  // onOpenEditionModal,
 }: LatestEditionCardProps) {
   const info = 'Destaque - Última Edição';
 
@@ -30,7 +30,7 @@ export default function LatestEditionCard({
           description={edition.description}
         />
 
-        <Actions edition={edition} onOpenEditionModal={onOpenEditionModal} />
+        <Actions edition={edition} />
       </div>
     </div>
   );

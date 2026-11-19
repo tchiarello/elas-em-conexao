@@ -46,7 +46,7 @@ export default function Button({
     return (
       <a
         href={href}
-        target={!target ? undefined : '_blank'}
+        target={target ? '_blank' : undefined}
         rel="noreferrer"
         download={download}
         className={combinedClassName}>

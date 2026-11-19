@@ -1,57 +1,52 @@
-import { useState } from 'react';
-
 import { useEditions } from '../hooks/useEditions';
-import { Edition, HeroContent } from '../types';
 
-import { HomeHeroSection, PreviousEditionsSection, Modal } from '../components';
+import {
+  HomeHeroSection,
+  Loading,
+  PreviousEditionsSection,
+} from '../components';
 import PageLayout from '../layouts/PageLayout';
 
 export default function Home() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedEdition, setSelectedEdition] = useState<Edition | null>(null);
+  // const [modalOpen, setModalOpen] = useState(false);
+  // const [selectedEdition, setSelectedEdition] = useState<Edition | null>(null);
   const { latestEdition, previousEditions } = useEditions();
 
-  const handleOpenEditionModal = (edition: Edition | HeroContent) => {
-    if ('number' in edition && typeof edition.number === 'number') {
-      const editionObj: Edition = {
-        id: '',
-        title: edition.title,
-        number: edition.number,
-        description: edition.description,
-        image: edition.image,
-        year: edition.year,
-        period: edition.period,
-        url: edition.url,
-      };
-      setSelectedEdition(editionObj);
-    } else {
-      setSelectedEdition(edition as Edition);
-    }
-    setModalOpen(true);
-  };
+  // const handleOpenEditionModal = (edition: Edition | HeroContent) => {
+  //   if ('number' in edition && typeof edition.number === 'number') {
+  //     const editionObj: Edition = {
+  //       id: '',
+  //       title: edition.title,
+  //       number: edition.number,
+  //       description: edition.description,
+  //       image: edition.image,
+  //       year: edition.year,
+  //       period: edition.period,
+  //       url: edition.url,
+  //     };
+  //     setSelectedEdition(editionObj);
+  //   } else {
+  //     setSelectedEdition(edition as Edition);
+  //   }
+  //   setModalOpen(true);
+  // };
 
-  const handleCloseModal = () => {
-    setModalOpen(false);
-    setSelectedEdition(null);
-  };
+  // const handleCloseModal = () => {
+  //   setModalOpen(false);
+  //   setSelectedEdition(null);
+  // };
 
   return (
     <PageLayout>
-      {latestEdition && (
-        <HomeHeroSection
-          heroContent={latestEdition}
-          onOpenEditionModal={handleOpenEditionModal}
-        />
-      )}
+      {!latestEdition && !previousEditions.length && <Loading size="lg" />}
+
+      {latestEdition && <HomeHeroSection heroContent={latestEdition} />}
 
       {previousEditions.length > 0 && (
-        <PreviousEditionsSection
-          editions={previousEditions}
-          onOpenEditionModal={handleOpenEditionModal}
-        />
+        <PreviousEditionsSection editions={previousEditions} />
       )}
 
-      <Modal
+      {/* <Modal
         open={modalOpen}
         onClose={handleCloseModal}
         title={selectedEdition?.title || ''}>
@@ -64,7 +59,7 @@ export default function Home() {
             />
           </div>
         )}
-      </Modal>
+      </Modal> */}
     </PageLayout>
   );
 }

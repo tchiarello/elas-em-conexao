@@ -10,8 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@elas-em-conexao/shared": "*",
-    "hono": "^4.6.0"
+    "hono": "^4.6.0",
+    "@elas-em-conexao/shared": "*"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.54.0",
